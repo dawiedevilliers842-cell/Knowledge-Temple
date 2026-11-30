@@ -182,8 +182,9 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
   }
 
   private loadQuotesAndCreateSpheres(): void {
+
     void this.quoteDataService
-      .loadAll()
+      .loadFromNest()
       .then((quotes) => {
         if (!this.scene || !this.camera || !this.controls || !this.constellationBuilder) {
           return;
@@ -203,6 +204,28 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
       .catch((error: unknown) => {
         console.error(error);
       });
+
+    // void this.quoteDataService
+    //   .loadAll()
+    //   .then((quotes) => {
+    //     if (!this.scene || !this.camera || !this.controls || !this.constellationBuilder) {
+    //       return;
+    //     }
+
+    //     const result = this.constellationBuilder.build(this.scene, quotes);
+    //     if (!result) {
+    //       return;
+    //     }
+
+    //     this.quoteGroup = result.quoteGroup;
+    //     this.quoteOrbitPivots = result.orbitPivots;
+
+    //     this.quoteHover?.setQuoteGroup(this.quoteGroup);
+    //     this.constellationBuilder.frameInView(this.quoteGroup, this.camera, this.controls);
+    //   })
+    //   .catch((error: unknown) => {
+    //     console.error(error);
+    //   });
   }
 
   private readonly onResize = (): void => {

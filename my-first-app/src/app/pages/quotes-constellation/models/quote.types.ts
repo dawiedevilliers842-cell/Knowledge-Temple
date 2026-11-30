@@ -19,7 +19,7 @@ export interface QuotesManifest {
 }
 
 /** Canonical cluster ids matching `quotes/categories/*.json` tag names; anything else ⇒ aether hub. */
-export type QuoteClusterId = 'aether' | 'stoicism' | 'taoism' | 'buddhism' | 'existentialism';
+export type QuoteClusterId = 'aether' | 'stoicism' | 'taoism' | 'buddhism' | 'existentialism' | 'ralphsmart';
 
 export const QUOTE_CLUSTER_ORDER: readonly QuoteClusterId[] = [
   'aether',
@@ -27,6 +27,7 @@ export const QUOTE_CLUSTER_ORDER: readonly QuoteClusterId[] = [
   'taoism',
   'buddhism',
   'existentialism',
+  'ralphsmart'
 ];
 
 export const CLUSTER_HUB_COLOR: Record<QuoteClusterId, string> = {
@@ -35,6 +36,7 @@ export const CLUSTER_HUB_COLOR: Record<QuoteClusterId, string> = {
   taoism: '#5eb89a',
   buddhism: '#c8935f',
   existentialism: '#9b72cf',
+  ralphsmart: '#9b72cf' //Have to change this one
 };
 
 /** Procedural hub textures — one theme per cluster so you can compare vibes in-scene. */
@@ -44,6 +46,7 @@ export const CLUSTER_HUB_TEXTURE: Record<QuoteClusterId, HubTextureTheme> = {
   taoism: 'water',
   buddhism: 'woven',
   existentialism: 'crystal',
+  ralphsmart: 'crystal',
 };
 
 /** Corner satellites (aether stays at origin). Order maps to far “corners” of the volume. */
@@ -55,6 +58,7 @@ export const CLUSTER_CORNER: Record<
   taoism: [-1, -0.85, 1],
   buddhism: [1, -0.9, -1],
   existentialism: [-1, 1, -1],
+  ralphsmart: [-1, -0.9, -1]
 };
 
 export const CAMERA_POSITIONS: Record<
@@ -66,6 +70,7 @@ export const CAMERA_POSITIONS: Record<
   taoism: [-9.49, -2.79, 11.75],
   buddhism: [11.15, -2.83, -9.41],
   existentialism: [-12.48, 3.15, -9.70],
+  ralphsmart: [-12.08, -2.21, -10.33]
 };
 
 export function quoteClusterId(q: QuoteRecord): QuoteClusterId {
@@ -84,5 +89,11 @@ export function stringToHue(input: string): number {
   for (let i = 0; i < input.length; i += 1) {
     hash = (hash * 31 + input.charCodeAt(i)) | 0;
   }
-  return (Math.abs(hash) % 360) / 360;
+  const hue = (Math.abs(hash) % 360) / 360;
+  console.log(hue);
+  return hue;
+}
+
+export function authorToHue(input: string): number {
+  return 0;
 }

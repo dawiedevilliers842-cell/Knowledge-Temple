@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { ArrayContainedBy, ArrayContains, Repository } from 'typeorm';
+import { ArrayContainedBy, ArrayContains, ILike, Repository } from 'typeorm';
 import { CreateQuoteDto } from './dto/create-quote.dto.js';
 import { UpdateQuoteDto } from './dto/update-quote.dto.js';
 import { Quote } from './entities/quote.entity.js';
@@ -35,6 +35,22 @@ export class QuotesService {
 
     return this.quoteRepository.findBy({
       tags: ArrayContains([category]),
+    });;
+  }
+
+  findAuthor(author: string) {
+    return this.quoteRepository.find({
+      where: {
+        author: ILike(author)
+      },
+    });;
+  }
+
+  findLength(length: string) {
+    return this.quoteRepository.find({
+      where: {
+        length: ILike(length)
+      },
     });;
   }
 

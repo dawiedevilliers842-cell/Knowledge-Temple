@@ -27,6 +27,17 @@ export class QuotesController {
     return this.quotesService.findCategory(category);
   }
 
+  @Get('author/:author')
+  findAuthor(@Param('author') author: string) {
+    return this.quotesService.findAuthor(author);
+  }
+
+  @Get('length/:length')
+  findLength(@Param('length') length: string) {
+    return this.quotesService.findLength(length);
+  }
+
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.quotesService.findOne(+id);

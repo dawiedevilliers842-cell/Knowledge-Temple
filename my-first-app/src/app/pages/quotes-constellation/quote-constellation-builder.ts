@@ -25,6 +25,9 @@ export class QuoteConstellationBuilder {
   constructor(private readonly disposables: ThreeDisposable[], private readonly camera: THREE.PerspectiveCamera, private controls?: OrbitControls) { }
 
   build(scene: THREE.Scene, quotes: QuoteRecord[]): QuoteConstellationResult | null {
+
+    debugger;
+
     if (quotes.length === 0) {
       return null;
     }
@@ -122,9 +125,6 @@ export class QuoteConstellationBuilder {
   }
 
   private createHub(catId: QuoteClusterId, list: QuoteRecord[]): THREE.Mesh {
-    if (catId !== 'aether') {
-      debugger;
-    }
 
     const n = list.length;
 

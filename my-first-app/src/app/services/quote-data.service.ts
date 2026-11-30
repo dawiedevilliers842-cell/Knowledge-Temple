@@ -35,4 +35,10 @@ export class QuoteDataService {
 
     return quotes;
   }
+
+  async loadFromNest(): Promise<QuoteRecord[]> {
+    const url = 'http://localhost:3000/quotes';
+    const response = await fetch(url);
+    return response.json() as Promise<QuoteRecord[]>
+  }
 }
