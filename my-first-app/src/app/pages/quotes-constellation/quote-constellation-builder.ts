@@ -26,7 +26,7 @@ export class QuoteConstellationBuilder {
 
   build(scene: THREE.Scene, quotes: QuoteRecord[]): QuoteConstellationResult | null {
 
-    debugger;
+
 
     if (quotes.length === 0) {
       return null;
