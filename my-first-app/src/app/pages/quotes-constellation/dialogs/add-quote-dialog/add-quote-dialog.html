@@ -1,5 +1,30 @@
-<h2 mat-dialog-title>Dialog with elements</h2>
-<mat-dialog-content>This dialog showcases the title, close, content and actions elements.</mat-dialog-content>
+<h2 mat-dialog-title>Add a Quote to the Constellation!</h2>
+<mat-dialog-content>
+
+    <div class="flex">
+        <mat-form-field>
+            <mat-label>Enter the quote</mat-label>
+            <input matInput placeholder="Stressed I am. too much chocolate I ate" [formControl]="quote"
+                (blur)="updateErrorMessage()" required />
+            @if (quote.invalid) {
+            <mat-error>{{errorMessage()}}</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Enter Quote Author</mat-label>
+            <input matInput placeholder="Quote Author" [formControl]="quoteAuthor" (blur)="updateErrorMessage()"
+                required />
+            @if (quoteAuthor.invalid) {
+            <mat-error>{{errorMessage()}}</mat-error>
+            }
+        </mat-form-field>
+    </div>
+
+
+
+
+</mat-dialog-content>
 <mat-dialog-actions>
     <button matButton mat-dialog-close>Close</button>
 </mat-dialog-actions>
