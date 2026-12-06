@@ -257,7 +257,7 @@ export class QuoteConstellationBuilder {
       const microR = radiusMin + tChar * (radiusMax - radiusMin);
 
       const geometry = new THREE.SphereGeometry(microR, 20, 20);
-      const hue = stringToHue(quote.id);
+      const hue = stringToHue(quote.id!);
       const color = new THREE.Color().setHSL(hue, 0.6, 0.57);
       const material = new THREE.MeshStandardMaterial({
         color,

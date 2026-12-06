@@ -2,7 +2,7 @@ import { HubTextureTheme } from "../../../three/textures/hub-procedural-textures
 
 
 export interface QuoteRecord {
-  id: string;
+  id?: string;
   slug: string;
   quote: string;
   author: string;

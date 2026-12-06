@@ -26,5 +26,10 @@
 
 </mat-dialog-content>
 <mat-dialog-actions>
+    <button (click)="addQuote()" matButton>@if (addingQuote()) {
+        <mat-spinner [diameter]="25"></mat-spinner>
+        } @else {
+        Add Quote
+        }</button>
     <button matButton mat-dialog-close>Close</button>
 </mat-dialog-actions>

@@ -1,5 +1,6 @@
 Learning nest 
 
+
 14. Remove the json request data
 15. Change ralph smart sphere
 8. Research Hues for meshes
@@ -20,6 +21,10 @@ Done
 11. Added length search to Nest - check 30/11/2026
 12. Added Ralph Smart category - check 30/11/2026
 13. Added Ralph Smart constellation - check 30/11/2026
+16. Finish CRUD for adding quotes - check / needs polish 06/12/2026
 
 Research
 1. Proper way to structure mono repos
+
+Bugs
+1. Orbit controls interfere with keyboard presses when adding quotes

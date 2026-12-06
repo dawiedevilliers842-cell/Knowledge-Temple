@@ -5,7 +5,9 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { merge } from 'rxjs';
+import { QuoteDataService } from '../../../../services/quote-data.service';
 
 
 export interface DialogData {
@@ -27,17 +29,20 @@ export interface DialogData {
     MatFormFieldModule,
     MatInputModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatProgressSpinnerModule,
   ],
   templateUrl: './add-quote-dialog.html',
   styleUrl: './add-quote-dialog.scss',
 })
 export class AddQuoteDialog {
 
+  private readonly quoteDataService = inject(QuoteDataService);
+
   readonly quote = new FormControl('', [Validators.required,]);
   readonly quoteAuthor = new FormControl('', [Validators.required,]);
 
-
+  addingQuote = signal(false);
   errorMessage = signal('');
 
   constructor() {
@@ -48,7 +53,6 @@ export class AddQuoteDialog {
 
   readonly dialogRef = inject(MatDialogRef<AddQuoteDialog>);
   readonly data = inject<DialogData>(MAT_DIALOG_DATA);
-  // readonly animal = model(this.data.animal);
 
   updateErrorMessage() {
     if (this.quote.hasError('required')) {
@@ -62,6 +66,45 @@ export class AddQuoteDialog {
 
   onNoClick(): void {
     this.dialogRef.close();
+  }
+
+
+
+  addQuote() {
+    debugger;
+
+    if (!this.quote.value || !this.quoteAuthor.value) {
+      return;
+    }
+
+    const quote = {
+      quote: this.quote.value,
+      author: this.quoteAuthor.value,
+      slug: this.createSlug(this.quote.value),
+      word_count: this.countWords(this.quote.value),
+      char_count: this.countCharacters(this.quote.value),
+      length: this.countCharacters(this.quote.value) > 100 ? 'long' : 'short',
+      tags: [],
+    };
+    this.addingQuote.set(true);
+    this.quoteDataService.addQuote(quote).then((quote) => {
+      this.addingQuote.set(false);
+
+    });
+  }
+
+  createSlug(text: string): string {
+    return text.toLowerCase().replace(/ /g, '-');
+  }
+
+  countWords(text: string): number {
+    const trimmed = text.trim();
+    if (!trimmed) return 0;
+    return trimmed.split(/\s+/).length;
+  }
+
+  countCharacters(text: string): number {
+    return text.length;
   }
 
 }
