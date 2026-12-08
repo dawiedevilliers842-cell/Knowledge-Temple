@@ -4,8 +4,9 @@
     <div class="flex">
         <mat-form-field>
             <mat-label>Enter the quote</mat-label>
-            <input matInput placeholder="Stressed I am. too much chocolate I ate" [formControl]="quote"
-                (blur)="updateErrorMessage()" required />
+
+            <textarea [formControl]="quote" matInput rows="4" placeholder="Write your tasty quote boi..."
+                (blur)="updateErrorMessage()" required></textarea>
             @if (quote.invalid) {
             <mat-error>{{errorMessage()}}</mat-error>
             }

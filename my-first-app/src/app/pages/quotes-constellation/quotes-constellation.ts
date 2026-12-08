@@ -81,6 +81,8 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
   }
 
   openDialog(): void {
+    debugger;
+    this.keyboardNav.detach();
     const dialogRef = this.dialog.open(AddQuoteDialog, {
       // data: {name: this.name(), animal: this.animal()},
     });
@@ -90,6 +92,7 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
       // if (result !== undefined) {
       //   this.animal.set(result);
       // }
+      this.keyboardNav.attach();
     });
   }
 
@@ -202,6 +205,7 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
     const host = this.canvasContainer.nativeElement;
     this.setup3jsScene(host);
     this.loadQuotesAndCreateSpheres();
+
     this.startSlowZoom();
   }
 
@@ -235,27 +239,6 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
         console.error(error);
       });
 
-    // void this.quoteDataService
-    //   .loadAll()
-    //   .then((quotes) => {
-    //     if (!this.scene || !this.camera || !this.controls || !this.constellationBuilder) {
-    //       return;
-    //     }
-
-    //     const result = this.constellationBuilder.build(this.scene, quotes);
-    //     if (!result) {
-    //       return;
-    //     }
-
-    //     this.quoteGroup = result.quoteGroup;
-    //     this.quoteOrbitPivots = result.orbitPivots;
-
-    //     this.quoteHover?.setQuoteGroup(this.quoteGroup);
-    //     this.constellationBuilder.frameInView(this.quoteGroup, this.camera, this.controls);
-    //   })
-    //   .catch((error: unknown) => {
-    //     console.error(error);
-    //   });
   }
 
   private readonly onResize = (): void => {
@@ -330,7 +313,9 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
       // }
     }
 
+
     this.keyboardNav.applyMovement(delta, this.camera, this.controls);
+    
     this.quoteHover?.updateTooltipPosition(this.renderer.domElement, this.camera);
 
     this.controls.update();

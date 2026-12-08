@@ -1,3 +1,4 @@
+import { TextFieldModule } from '@angular/cdk/text-field';
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -8,6 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { merge } from 'rxjs';
 import { QuoteDataService } from '../../../../services/quote-data.service';
+import { ToastService } from '../../../../services/toast';
 
 
 export interface DialogData {
@@ -31,6 +33,7 @@ export interface DialogData {
     FormsModule,
     ReactiveFormsModule,
     MatProgressSpinnerModule,
+    TextFieldModule
   ],
   templateUrl: './add-quote-dialog.html',
   styleUrl: './add-quote-dialog.scss',
@@ -38,6 +41,7 @@ export interface DialogData {
 export class AddQuoteDialog {
 
   private readonly quoteDataService = inject(QuoteDataService);
+  private toast = inject(ToastService);
 
   readonly quote = new FormControl('', [Validators.required,]);
   readonly quoteAuthor = new FormControl('', [Validators.required,]);
@@ -89,6 +93,9 @@ export class AddQuoteDialog {
     this.addingQuote.set(true);
     this.quoteDataService.addQuote(quote).then((quote) => {
       this.addingQuote.set(false);
+      this.quote.reset();
+      this.quoteAuthor.reset();
+      this.toast.show('Quote added successfully! ', 'success');
 
     });
   }
