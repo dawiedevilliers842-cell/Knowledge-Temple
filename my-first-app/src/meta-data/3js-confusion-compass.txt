@@ -8,7 +8,7 @@ Terrain
 MVP quote constellation
 - Custom styles for different planets
 - Nice mesh for each sphere 
-- Slow zoom into scene on page load 
+- Slow zoom into scene on page load - check
 - Responsive 
 
 To Do

@@ -1,4 +1,11 @@
 import { AfterViewInit, Component, ElementRef, inject, NgZone, OnDestroy, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import {
+  MatDialog
+} from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { gsap } from 'gsap';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -7,12 +14,13 @@ import { QuoteDataService } from '../../services/quote-data.service';
 import { KeyboardSceneNavigator } from '../../three/controls/keyboard-scene-navigator';
 import { createStarscape } from '../../three/scene/starscape-builder';
 import type { ThreeDisposable } from '../../three/three-disposable';
+import { AddQuoteDialog } from './dialogs/add-quote-dialog/add-quote-dialog';
 import { QuoteConstellationBuilder } from './quote-constellation-builder';
 import { QuoteHoverController } from './quote-hover-controller';
 
 @Component({
   selector: 'app-quotes-constellation',
-  imports: [],
+  imports: [MatFormFieldModule, MatInputModule, FormsModule, MatButtonModule],
   templateUrl: './quotes-constellation.html',
   styleUrl: './quotes-constellation.scss',
 })
@@ -42,6 +50,7 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
   private frameId?: number;
   private resizeObserver?: ResizeObserver;
   private labelRenderer!: CSS2DRenderer;
+  readonly dialog = inject(MatDialog);
 
   ngAfterViewInit(): void {
     this.setup3Js();
@@ -66,6 +75,30 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
     this.renderer?.dispose();
   }
 
+  addQuote(): void {
+    console.log('addQuote');
+    this.openDialog();
+  }
+
+  openDialog(): void {
+    debugger;
+    this.keyboardNav.detach();
+    const dialogRef = this.dialog.open(AddQuoteDialog, {
+      // data: {name: this.name(), animal: this.animal()},
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+      // if (result !== undefined) {
+      //   this.animal.set(result);
+      // }
+      this.keyboardNav.attach();
+    });
+  }
+
+
+
+  //region 3JS
   private createSceneCameraRenderer(host: HTMLDivElement) {
 
     const width = host.clientWidth || 900;
@@ -172,6 +205,7 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
     const host = this.canvasContainer.nativeElement;
     this.setup3jsScene(host);
     this.loadQuotesAndCreateSpheres();
+
     this.startSlowZoom();
   }
 
@@ -205,27 +239,6 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
         console.error(error);
       });
 
-    // void this.quoteDataService
-    //   .loadAll()
-    //   .then((quotes) => {
-    //     if (!this.scene || !this.camera || !this.controls || !this.constellationBuilder) {
-    //       return;
-    //     }
-
-    //     const result = this.constellationBuilder.build(this.scene, quotes);
-    //     if (!result) {
-    //       return;
-    //     }
-
-    //     this.quoteGroup = result.quoteGroup;
-    //     this.quoteOrbitPivots = result.orbitPivots;
-
-    //     this.quoteHover?.setQuoteGroup(this.quoteGroup);
-    //     this.constellationBuilder.frameInView(this.quoteGroup, this.camera, this.controls);
-    //   })
-    //   .catch((error: unknown) => {
-    //     console.error(error);
-    //   });
   }
 
   private readonly onResize = (): void => {
@@ -272,7 +285,9 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
         this.starMaterial.opacity = 0.42 + 0.18 * (0.5 + 0.5 * Math.sin(t * 0.9));
       }
 
-      const orbitSpeed = 0.32;
+      // const orbitSpeed = 0.32;
+      const orbitSpeed = 0.00000000001;
+
 
       for (const pivot of this.quoteOrbitPivots) {
         // const orbitSpeed = this.camera.position.distanceTo(pivot.position) / 100;
@@ -300,7 +315,9 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
       // }
     }
 
+
     this.keyboardNav.applyMovement(delta, this.camera, this.controls);
+
     this.quoteHover?.updateTooltipPosition(this.renderer.domElement, this.camera);
 
     this.controls.update();
@@ -337,4 +354,5 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
       // console.log(`Pos: X:${pos.x.toFixed(1)} Y:${pos.y.toFixed(1)} Z:${pos.z.toFixed(1)}`);
     }
   }
+  //endregion
 }

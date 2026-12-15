@@ -1,3 +1,18 @@
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>Quotes Constellation</h1>
+    </div>
+
+    <div class="actions-container">
+        <button class="action-button">
+            <span class="action-button__text">
+                Random Quote
+            </span>
+        </button>
+        <button (click)="addQuote()" matButton="outlined">Add Quote</button>
+    </div>
+</div>
 <section class="playground-page">
     <div #canvasContainer class="canvas-host" aria-label="Three.js quote constellation canvas">
         <div #quoteTooltip class="quote-tooltip" role="tooltip" aria-hidden="true">

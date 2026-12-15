@@ -23,14 +23,14 @@ export class QuoteDataService {
     );
 
     const quotes = bundles.flat();
-    quotes.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+    quotes.sort((a, b) => a.id!.localeCompare(b.id!, undefined, { numeric: true }));
 
     const seenIds = new Set<string>();
     for (const quote of quotes) {
-      if (seenIds.has(quote.id)) {
+      if (seenIds.has(quote.id!)) {
         console.warn(`Duplicate quote id in merged bundles: ${quote.id}`);
       }
-      seenIds.add(quote.id);
+      seenIds.add(quote.id!);
     }
 
     return quotes;
@@ -40,5 +40,17 @@ export class QuoteDataService {
     const url = 'http://localhost:3000/quotes';
     const response = await fetch(url);
     return response.json() as Promise<QuoteRecord[]>
+  }
+
+  async addQuote(quote: QuoteRecord): Promise<QuoteRecord> {
+    const url = 'http://localhost:3000/quotes';
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(quote),
+    });
+    return response.json() as Promise<QuoteRecord>;
   }
 }

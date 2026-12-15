@@ -6,6 +6,15 @@
     min-height: 0;
 }
 
+.page-container {
+    display: flex;
+    align-items: flex-end;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+}
+
 .canvas-host {
     position: relative;
     flex: 1;

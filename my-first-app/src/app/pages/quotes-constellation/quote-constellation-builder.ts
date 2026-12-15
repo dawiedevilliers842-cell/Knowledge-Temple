@@ -11,9 +11,10 @@ import {
   CLUSTER_HUB_TEXTURE,
   QUOTE_CLUSTER_ORDER,
   quoteClusterId,
+  snapToClosestHueMath,
   stringToHue,
   type QuoteClusterId,
-  type QuoteRecord,
+  type QuoteRecord
 } from './models/quote.types';
 
 export interface QuoteConstellationResult {
@@ -25,8 +26,6 @@ export class QuoteConstellationBuilder {
   constructor(private readonly disposables: ThreeDisposable[], private readonly camera: THREE.PerspectiveCamera, private controls?: OrbitControls) { }
 
   build(scene: THREE.Scene, quotes: QuoteRecord[]): QuoteConstellationResult | null {
-
-    debugger;
 
     if (quotes.length === 0) {
       return null;
@@ -257,8 +256,15 @@ export class QuoteConstellationBuilder {
       const microR = radiusMin + tChar * (radiusMax - radiusMin);
 
       const geometry = new THREE.SphereGeometry(microR, 20, 20);
-      const hue = stringToHue(quote.id);
-      const color = new THREE.Color().setHSL(hue, 0.6, 0.57);
+      // const hue = stringToHue(quote.author!);
+      // const hue = snapToClosestHue(stringToHue(quote.author!));
+      const hue = snapToClosestHueMath(stringToHue(quote.author!), 2);
+
+
+
+      // const color = new THREE.Color().setHSL(hue, 0.1, 0.1);
+      const color = new THREE.Color().setHSL(hue, 1, 0.6);
+
       const material = new THREE.MeshStandardMaterial({
         color,
         emissive: color.clone().multiplyScalar(0.32),
@@ -268,7 +274,30 @@ export class QuoteConstellationBuilder {
         wireframe: catId === 'aether',
       });
 
+      // glass
+      // const material = new THREE.MeshPhysicalMaterial({
+      //   roughness: 0,
+      //   transmission: 1,     // Enables full light transmission
+      //   thickness: 0.5,      // Controls refraction depth
+      //   ior: 1.5,            // Index of refraction (glass is ~1.5)
+      //   clearcoat: 1,
+      //   // color
+
+      // });
+
+
       const mesh = new THREE.Mesh(geometry, material);
+
+
+      // 2. Create the border from the same geometry
+      // The second parameter (thresholdAngle) hides edges flatter than 15 degrees
+      const edges = new THREE.EdgesGeometry(geometry, 60);
+      const lineMaterial = new THREE.LineBasicMaterial({ color: 0xffffff });
+      const border = new THREE.LineSegments(edges, lineMaterial);
+
+      // 3. Attach as a child so it inherits position, rotation, and scale
+      mesh.add(border);
+
       const shellIndex = i % shellCount;
       const orbitR = shellRadii[shellIndex] ?? innerGap;
 

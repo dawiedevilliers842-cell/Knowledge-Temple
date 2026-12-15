@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>Add a Quote to the Constellation!</h2>
+<mat-dialog-content>
+
+    <div class="flex">
+        <mat-form-field>
+            <mat-label>Enter the quote</mat-label>
+
+            <textarea [formControl]="quote" matInput rows="4" placeholder="Write your tasty quote boi..."
+                (blur)="updateErrorMessage()" required></textarea>
+            @if (quote.invalid) {
+            <mat-error>{{errorMessage()}}</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Enter Quote Author</mat-label>
+            <input matInput placeholder="Quote Author" [formControl]="quoteAuthor" (blur)="updateErrorMessage()"
+                required />
+            @if (quoteAuthor.invalid) {
+            <mat-error>{{errorMessage()}}</mat-error>
+            }
+        </mat-form-field>
+    </div>
+
+
+
+
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button (click)="addQuote()" matButton>@if (addingQuote()) {
+        <mat-spinner [diameter]="25"></mat-spinner>
+        } @else {
+        Add Quote
+        }</button>
+    <button matButton mat-dialog-close>Close</button>
+</mat-dialog-actions>
