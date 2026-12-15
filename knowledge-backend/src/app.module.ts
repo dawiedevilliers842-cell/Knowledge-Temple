@@ -5,7 +5,6 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { Quote } from './quotes/entities/quote.entity.js';
 import { QuotesModule } from './quotes/quotes.module.js';
-import { SeedService } from './seed/seed.service.js';
 
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -33,6 +32,6 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     QuotesModule,
   ],
   controllers: [AppController],
-  providers: [AppService, SeedService],
+  providers: [AppService],
 })
 export class AppModule { }
