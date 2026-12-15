@@ -285,7 +285,9 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
         this.starMaterial.opacity = 0.42 + 0.18 * (0.5 + 0.5 * Math.sin(t * 0.9));
       }
 
-      const orbitSpeed = 0.32;
+      // const orbitSpeed = 0.32;
+      const orbitSpeed = 0.00000000001;
+
 
       for (const pivot of this.quoteOrbitPivots) {
         // const orbitSpeed = this.camera.position.distanceTo(pivot.position) / 100;
@@ -315,7 +317,7 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
 
 
     this.keyboardNav.applyMovement(delta, this.camera, this.controls);
-    
+
     this.quoteHover?.updateTooltipPosition(this.renderer.domElement, this.camera);
 
     this.controls.update();

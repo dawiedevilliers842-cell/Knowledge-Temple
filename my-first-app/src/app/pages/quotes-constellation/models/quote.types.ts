@@ -97,3 +97,29 @@ export function stringToHue(input: string): number {
 export function authorToHue(input: string): number {
   return 0;
 }
+
+export function snapToClosestHue(hue: number): number {
+  // Normalize hue so values like 1.2 or -0.1 stay within 0.0 to 1.0
+  const h = ((hue % 1) + 1) % 1;
+
+  switch (true) {
+    case h < 1 / 12 || h >= 11 / 12:
+      return 0.0;       // Red (0°)
+    case h < 3 / 12:
+      return 1 / 6;     // Yellow (~0.167 / 60°)
+    case h < 5 / 12:
+      return 2 / 6;     // Green (~0.333 / 120°)
+    case h < 7 / 12:
+      return 3 / 6;     // Cyan (0.5 / 180°)
+    case h < 9 / 12:
+      return 4 / 6;     // Blue (~0.667 / 240°)
+    default:
+      return 5 / 6;     // Magenta (~0.833 / 300°)
+  }
+}
+
+export function snapToClosestHueMath(hue: number, steps = 6): number {
+  const h = ((hue % 1) + 1) % 1;
+  // Multiply by 6, round to nearest integer, divide by 6, and wrap 1.0 back to 0.0
+  return (Math.round(h * steps) % steps) / steps;
+}
