@@ -1,0 +1,6 @@
+Research these topics - This is the confusion compass
+
+Terrain
+- Heightmap 
+- render basic Terrain
+- Place items ons terrain 

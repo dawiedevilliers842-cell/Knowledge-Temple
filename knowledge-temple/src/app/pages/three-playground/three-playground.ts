@@ -204,7 +204,7 @@ export class ThreePlayground implements AfterViewInit, OnDestroy {
     for (const pivot of this.quoteOrbitPivots) {
       // const orbitSpeed = this.camera.position.distanceTo(pivot.position) / 100;
       if (this.renderer.info.render.frame % 60 === 0) {
-        console.log(orbitSpeed);
+        // console.log(orbitSpeed);
       }
 
       pivot.rotation.y += orbitSpeed * delta;

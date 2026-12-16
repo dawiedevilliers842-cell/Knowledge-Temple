@@ -12,6 +12,8 @@ export interface QuoteRecord {
   length: string;
 }
 
+export type Coordinate3D = [number, number, number];
+
 /** Lists quote bundle files relative to `/quotes/`. Edit to add/remove category files. */
 export interface QuotesManifest {
   version?: number;
@@ -21,7 +23,7 @@ export interface QuotesManifest {
 /** Canonical cluster ids matching `quotes/categories/*.json` tag names; anything else ⇒ aether hub. */
 export type QuoteClusterId = 'aether' | 'stoicism' | 'taoism' | 'buddhism' | 'existentialism' | 'ralphsmart';
 
-export const QUOTE_CLUSTER_ORDER: readonly QuoteClusterId[] = [
+export const QUOTE_CLUSTER_ORDER: QuoteClusterId[] = [
   'aether',
   'stoicism',
   'taoism',
@@ -61,6 +63,18 @@ export const CLUSTER_CORNER: Record<
   ralphsmart: [-1, -0.9, -1]
 };
 
+export let CLUSTER_CORNER_DYNAMIC: Record<
+  QuoteClusterId,
+  [number, number, number]
+> = {
+  stoicism: [0, 0, 0],
+  taoism: [0, 0, 0],
+  buddhism: [0, 0, 0],
+  existentialism: [0, 0, 0],
+  ralphsmart: [0, 0, 0],
+  aether: [0, 0, 0],
+};
+
 export const CAMERA_POSITIONS: Record<
   QuoteClusterId,
   readonly [number, number, number]
@@ -90,7 +104,6 @@ export function stringToHue(input: string): number {
     hash = (hash * 31 + input.charCodeAt(i)) | 0;
   }
   const hue = (Math.abs(hash) % 360) / 360;
-  console.log(hue);
   return hue;
 }
 

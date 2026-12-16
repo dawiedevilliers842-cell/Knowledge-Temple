@@ -1,9 +1,9 @@
 import { TextFieldModule } from '@angular/cdk/text-field';
-import { Component, inject, signal } from '@angular/core';
+import { Component, EventEmitter, inject, Output, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -27,7 +27,6 @@ export interface DialogData {
     MatDialogTitle,
     MatDialogContent,
     MatDialogActions,
-    MatDialogClose,
     MatFormFieldModule,
     MatInputModule,
     FormsModule,
@@ -48,6 +47,8 @@ export class AddQuoteDialog {
 
   addingQuote = signal(false);
   errorMessage = signal('');
+
+  @Output() quoteAddedSuccessfully = new EventEmitter<boolean>();
 
   constructor() {
     merge(this.quote.statusChanges, this.quote.valueChanges)
@@ -75,7 +76,7 @@ export class AddQuoteDialog {
 
 
   addQuote() {
-    debugger;
+
 
     if (!this.quote.value || !this.quoteAuthor.value) {
       return;
@@ -95,8 +96,10 @@ export class AddQuoteDialog {
       this.addingQuote.set(false);
       this.quote.reset();
       this.quoteAuthor.reset();
-      this.toast.show('Quote added successfully! ', 'success');
-
+      this.toast.show('Quote added successfully!', 'success');
+      this.quoteAddedSuccessfully.emit(true)
+    }).catch(error => {
+      console.log(error);
     });
   }
 

@@ -7,8 +7,10 @@ import { trackDisposable, type ThreeDisposable } from '../../three/three-disposa
 import {
   CAMERA_POSITIONS,
   CLUSTER_CORNER,
+  CLUSTER_CORNER_DYNAMIC,
   CLUSTER_HUB_COLOR,
   CLUSTER_HUB_TEXTURE,
+  Coordinate3D,
   QUOTE_CLUSTER_ORDER,
   quoteClusterId,
   snapToClosestHueMath,
@@ -37,6 +39,7 @@ export class QuoteConstellationBuilder {
     scene.add(root);
 
     const quoteCategories = this.createQuoteCategories(quotes);
+    const coordinates = this.createSphericalConstellationCoordinates(QUOTE_CLUSTER_ORDER, 2);
 
     for (const catId of QUOTE_CLUSTER_ORDER) {
 
@@ -351,10 +354,40 @@ export class QuoteConstellationBuilder {
     if (catId === 'aether') {
       cluster.position.set(0, 0, 0);
     } else {
-      const [kx, ky, kz] = CLUSTER_CORNER[catId];
+      const [kx, ky, kz] = CLUSTER_CORNER_DYNAMIC[catId];
       cluster.position.set(kx * cornerRadius, ky * cornerRadius * 0.33, kz * cornerRadius);
     }
 
+    console.log(cluster);
+
     return cluster;
+  }
+
+
+
+
+  private createSphericalConstellationCoordinates(quoteClusterIds: QuoteClusterId[], radius: any): Coordinate3D[] {
+
+    const count = quoteClusterIds.length;
+    let coordinates: Coordinate3D[] = [];
+
+    const goldenRatio = (1 + Math.sqrt(5)) / 2;
+    for (let i = 0; i < count; i++) {
+
+      // 1. Calculate evenly spaced spherical coordinates
+      const theta = (2 * Math.PI * i) / goldenRatio;
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
+
+      // 2. Convert spherical coordinates to Three.js Cartesian (X, Y, Z)
+      const x = radius * Math.cos(theta) * Math.sin(phi);
+      const y = radius * Math.sin(theta) * Math.sin(phi);
+      const z = radius * Math.cos(phi);
+
+      coordinates.push([x, y, z]);
+      CLUSTER_CORNER_DYNAMIC[quoteClusterIds[i]] = [x, y, z];
+
+    }
+
+    return coordinates;
   }
 }

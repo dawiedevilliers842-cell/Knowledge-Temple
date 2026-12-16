@@ -1,4 +1,6 @@
 import { AfterViewInit, Component, ElementRef, inject, NgZone, OnDestroy, ViewChild } from '@angular/core';
+import { CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
+
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import {
@@ -68,30 +70,65 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
       cancelAnimationFrame(this.frameId);
     }
 
-    for (const item of this.disposables) {
-      item.dispose();
-    }
+
+    this.clearScene();
+
 
     this.renderer?.dispose();
   }
 
+  disposeItems() {
+    for (const item of this.disposables) {
+      item.dispose();
+    }
+  }
+
+  clearLabels() {
+
+    const scene = this.scene;
+
+    if (!scene) {
+      return
+    }
+
+    const labelsToRemove: CSS2DObject[] = [];
+
+    scene.traverse((child) => {
+      if (child instanceof CSS2DObject) {
+        labelsToRemove.push(child);
+      }
+    });
+
+    labelsToRemove.forEach((label) => {
+      label.removeFromParent();
+    });
+  }
+
+  clearScene() {
+    this.clearLabels();
+    this.disposeItems();
+    this.scene?.clear();
+  }
+
   addQuote(): void {
-    console.log('addQuote');
     this.openDialog();
   }
 
   openDialog(): void {
-    debugger;
+
     this.keyboardNav.detach();
     const dialogRef = this.dialog.open(AddQuoteDialog, {
       // data: {name: this.name(), animal: this.animal()},
     });
 
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
-      // if (result !== undefined) {
-      //   this.animal.set(result);
-      // }
+    const quoteAdded = dialogRef.componentInstance.quoteAddedSuccessfully.subscribe((result) => {
+      if (result) {
+        this.clearScene();
+        this.loadQuotesAndCreateSpheres();
+      }
+    })
+
+    dialogRef.afterClosed().subscribe(() => {
       this.keyboardNav.attach();
     });
   }
@@ -205,7 +242,6 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
     const host = this.canvasContainer.nativeElement;
     this.setup3jsScene(host);
     this.loadQuotesAndCreateSpheres();
-
     this.startSlowZoom();
   }
 
@@ -285,8 +321,8 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
         this.starMaterial.opacity = 0.42 + 0.18 * (0.5 + 0.5 * Math.sin(t * 0.9));
       }
 
-      // const orbitSpeed = 0.32;
-      const orbitSpeed = 0.00000000001;
+      const orbitSpeed = 0.32;
+      // const orbitSpeed = 0.00000000001;
 
 
       for (const pivot of this.quoteOrbitPivots) {
@@ -302,7 +338,7 @@ export class QuotesConstellation implements AfterViewInit, OnDestroy {
     //render labels
     if (this.quoteGroup) {
 
-      const aetherDistance = this.camera.position.distanceTo(this.quoteGroup.children[0].children[0].position);
+      // const aetherDistance = this.camera.position.distanceTo(this.quoteGroup.children[0].children[0].position);
 
       // if (aetherDistance < 15) {
       //   this.quoteGroup.children.forEach(element => {
